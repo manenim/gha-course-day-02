@@ -1,0 +1,45 @@
+name: Jobs, Steps and Runners
+
+# trigger
+on:
+  push:
+    paths:
+    - "**"
+    branches:
+      - main
+
+
+# jobs 
+jobs:
+  security:
+    runs-on: "ubuntu-latest"
+    steps:
+    - name: checkout
+      uses: actions/checkout@v4
+
+    - name: security scan
+      run: echo "Scanning dependencies..."
+  
+  test:
+    runs-on: "ubuntu-latest"
+    steps:
+    - name: checkout
+      uses: actions/checkout@v4
+    - name: tests
+      run: echo "Running unit tests..."
+    
+  build: 
+    needs: [security, test]
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: setup
+        uses: actions-rs/toolchain@v1 
+      - name: compile
+        run: rustc main.rs
+      - name: run binary
+        run: ./main
+
+  
+  
