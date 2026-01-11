@@ -35,7 +35,9 @@ jobs:
       - name: checkout
         uses: actions/checkout@v4
       - name: setup
-        uses: actions-rs/toolchain@v1 
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable 
       - name: compile
         run: rustc main.rs
       - name: run binary
